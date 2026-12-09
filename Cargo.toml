@@ -1,0 +1,35 @@
+[package]
+name = "oxmark-js"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.85"
+description = "WebAssembly bindings of Oxmark for JavaScript and TypeScript"
+license = "Apache-2.0"
+repository = "https://github.com/oxmark/oxmark-js"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+js-sys = "0.3.83"
+oxmark = { version = "0.3", features = ["highlight", "mermaid"] }
+oxlight = { version = "0.1.2", features = ["bundled-grammars"] }
+oxmaid = { version = "0.4", features = ["js-date"] }
+sha2 = "0.11"
+wasm-bindgen = "0.2.106"
+
+[build-dependencies]
+cc = "1.1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+
+# Until the fixes for wasm32-unknown-unknown are released (oxlight#29: the
+# tokenizer time limit, oxmaid#79: the `js-date` feature), both merged. Remove then.
+[patch.crates-io]
+oxlight = { git = "https://github.com/oxmark/oxlight", branch = "main" }
+oxmaid = { git = "https://github.com/oxmark/oxmaid", branch = "main" }

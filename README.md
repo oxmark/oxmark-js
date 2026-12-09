@@ -1,0 +1,162 @@
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oxmark/oxmark-js/main/.github/assets/banner-dark.png">
+    <img alt="oxmark" src="https://raw.githubusercontent.com/oxmark/oxmark-js/main/.github/assets/banner-light.png" width="100%">
+  </picture>
+</h1>
+
+Comark Markdown to HTML for JavaScript and TypeScript, in WebAssembly. The
+package compiles [oxmark](https://github.com/oxmark/oxmark) (the parser),
+[oxlight](https://github.com/oxmark/oxlight) (Shiki-compatible
+highlighting) and [oxmaid](https://github.com/oxmark/oxmaid) (Mermaid
+diagrams as SVG) into one module, with typed entry points for Node.js and
+browsers.
+
+```sh
+npm install oxmark
+```
+
+## Usage
+
+In Node.js (and Deno and Bun), the module loads when it is imported, and
+code blocks are highlighted with Shiki's grammars out of the box:
+
+```ts
+import { render, toHtml } from "oxmark";
+
+toHtml("# Hello *world*");
+// <h1 id="hello-world">Hello <em>world</em></h1>
+
+const page = render(markdown, { footnotes: true });
+page.html;        // string
+page.frontmatter; // the YAML frontmatter as an object, or null
+page.headings;    // [{ level: 1, id: "hello-world", text: "Hello world" }, ...]
+```
+
+In browsers, call `init()` once first. Bundlers such as Vite and webpack
+find the `.wasm` file next to the entry point; pass a URL or the bytes to
+load it from elsewhere. Highlighting is opt-in there, because the grammar
+pack weighs 1.3 MB:
+
+```ts
+import { init, loadBundledHighlighter, toHtml } from "oxmark";
+
+await init();
+const highlighter = await loadBundledHighlighter(); // fetches oxmark/grammars.bin
+toHtml(markdown, { highlighter });
+```
+
+The same code runs in Node.js, where `init()` does nothing and
+`loadBundledHighlighter()` returns the shared highlighter.
+
+### Options
+
+| Option | Values | Default |
+| --- | --- | --- |
+| `preset` | `"comark"`, `"gfm"`, `"commonmark"`: the syntax extensions to start from | `"comark"` |
+| `tables`, `strikethrough`, `tasklists`, `autolinks`, `headingIds`, `nestedHeadingIds`, `footnotes`, `components`, `attributes`, `frontmatter`, `alerts`, `html` | `boolean`: turn one syntax extension on or off | from the preset; `footnotes` and `nestedHeadingIds` are off in `"comark"` |
+| `style` | `"comark"` or `"commonmark"` HTML | `"comark"` |
+| `rawHtml` | `"escape"`, `"omit"` or `"allow"` raw HTML, when `html` is off | `"escape"` |
+| `sanitize`, `tagfilter`, `unwrap` | `boolean` | `true` |
+| `dangerousUrls` | `boolean`: keep `javascript:` and similar URLs | `false` |
+| `mermaid` | `"svg"` (inline SVG), `"component"` (Comark's `<mermaid>` element) or `"off"` (code block) | `"svg"` |
+| `idPrefix` | Prefix of the Mermaid SVG ids, 1 to 64 ASCII letters, digits, `-` or `_`, starting with a letter | derived from the Markdown |
+| `highlighter` | a `Highlighter`, or `false` for none | the bundled grammars in Node.js, none in browsers |
+
+Unknown options and wrong types throw a `TypeError`, so that a typo does not
+fall back to a default silently. Only turn off `sanitize`, or turn on
+`dangerousUrls` or `rawHtml: "allow"`, for trusted Markdown.
+
+Mermaid SVG ids are derived from the Markdown, so the same document always
+renders the same HTML. Pass `idPrefix` when the same document appears twice
+on a page.
+
+### Highlighting
+
+Code blocks are highlighted with the GitHub light and dark themes, as
+Comark's Shiki plugin does: the HTML carries both, and the dark colors are
+CSS variables (`--shiki-dark`). Unknown languages render as plain code
+blocks.
+
+- `bundledHighlighter()` (Node.js) and `loadBundledHighlighter(url?)`
+  (everywhere) give a highlighter over Shiki's grammars (`tm-grammars`
+  1.31.0, about 250 languages and their aliases). A grammar is decompressed
+  and compiled the first time a document uses it, then reused.
+- `new Highlighter()` starts empty: add TextMate grammars as JSON with
+  `highlighter.loadLanguage(json)`, which returns the names the grammar is
+  known by. This keeps the download small in a browser that only needs a
+  few languages.
+
+A `Highlighter` lives in WebAssembly memory: create it once and reuse it.
+
+## Performance
+
+On 527 KB of real-world READMEs (those of this package's dependencies),
+oxmark renders **10 times faster than Comark** with the same Comark
+defaults, and 14 times faster with the GFM preset. A short document renders
+7 times faster. Median of the runs, Node.js 22, 4 vCPU cloud container:
+
+| Input | oxmark, Comark defaults | oxmark, GFM preset | Comark 0.10 (`@comark/html`) |
+| --- | ---: | ---: | ---: |
+| READMEs, 527 KB | 18.9 ms | 14.3 ms | 198 ms |
+| Short document (114 bytes) ×1000 | 12.0 ms | 11.3 ms | 84 ms |
+
+Highlighting is slower than Shiki's for now: 290 KB of TypeScript in fences
+takes 565 ms against 375 ms for `@comark/plugin-shiki` 0.10 with the same
+grammar and themes. Oniguruma, the regex engine of TextMate grammars, runs
+in WebAssembly here, without the computed gotos it uses natively, while
+Shiki compiles the grammars to JavaScript regular expressions that V8
+optimizes. Natively, oxlight highlights 2.3 to 4.1 times faster than Shiki
+(see its README).
+
+Comark renders Mermaid on the client with Mermaid itself; oxmark renders
+the SVG during the conversion, without a browser.
+
+### Reproduce
+
+```sh
+npm ci && npm run build
+node bench/fixtures.mjs                      # writes bench/fixtures/
+node bench/run.mjs oxmark bench/fixtures/readmes.md 11
+node bench/run.mjs comark bench/fixtures/readmes.md 11
+node bench/run.mjs oxmark-hl bench/fixtures/code.md 5
+node bench/run.mjs comark-shiki bench/fixtures/code.md 5
+```
+
+The engines are `oxmark`, `oxmark-gfm`, `oxmark-hl` (TypeScript
+highlighted), `comark` and `comark-shiki`. Alternate the engines over
+several rounds: a shared machine varies by ±10%.
+
+## Build from source
+
+You need Rust with the `wasm32-unknown-unknown` target, clang (it compiles
+Oniguruma for wasm32), the `wasm-bindgen` CLI at the version of
+`Cargo.lock`, and Node.js 20 or later.
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version "$(cargo metadata --format-version 1 | jq -r '.packages[] | select(.name == "wasm-bindgen") | .version')"
+npm ci
+npm run build   # target/ → wasm/ → dist/
+npm test
+```
+
+`wasm32-unknown-unknown` has no C library, so the repository carries the
+little that Oniguruma needs: see [`libc/README.md`](libc/README.md).
+
+## How it fits
+
+The Rust crates are written for Rust, without a binding in mind. This
+repository holds the adaptation for JavaScript, as
+[oxmark-php-ext](https://github.com/oxmark/oxmark-php-ext) does for PHP:
+the options object, the frontmatter and headings, the default highlighter
+and the WebAssembly build.
+
+## License
+
+Apache-2.0. The module also contains code under other licenses: see
+[`NOTICE.md`](NOTICE.md).
+
+---
+
+Oxmark is maintained by [Cigalis](https://cigalis.fr).

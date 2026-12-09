@@ -1,0 +1,28 @@
+name: Set up the build
+description: Rust with the wasm32 target, the wasm-bindgen CLI of Cargo.lock, Node.js and the npm dependencies.
+
+inputs:
+  node-version:
+    description: The Node.js version.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: wasm32-unknown-unknown
+    - uses: Swatinem/rust-cache@v2
+    - name: Read the wasm-bindgen version of Cargo.lock
+      id: wasm-bindgen
+      shell: bash
+      run: echo "version=$(cargo metadata --locked --format-version 1 | jq -r '.packages[] | select(.name == "wasm-bindgen") | .version')" >> "$GITHUB_OUTPUT"
+    - uses: taiki-e/install-action@v2
+      with:
+        tool: wasm-bindgen@${{ steps.wasm-bindgen.outputs.version }}
+    - uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+        registry-url: https://registry.npmjs.org
+    - shell: bash
+      run: npm ci
