@@ -1,6 +1,6 @@
 # Notices
 
-The `oxmark` package is licensed under the Apache License, Version 2.0 (see
+The `@oxmark/oxmark` package is licensed under the Apache License, Version 2.0 (see
 `LICENSE`).
 
 Its WebAssembly module is built from these Rust crates, all Apache-2.0:

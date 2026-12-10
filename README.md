@@ -13,7 +13,7 @@ diagrams as SVG) into one module, with typed entry points for Node.js and
 browsers.
 
 ```sh
-npm install oxmark
+npm install @oxmark/oxmark
 ```
 
 ## Usage
@@ -22,7 +22,7 @@ In Node.js (and Deno and Bun), the module loads when it is imported, and
 code blocks are highlighted with Shiki's grammars out of the box:
 
 ```ts
-import { render, toHtml } from "oxmark";
+import { render, toHtml } from "@oxmark/oxmark";
 
 toHtml("# Hello *world*");
 // <h1 id="hello-world">Hello <em>world</em></h1>
@@ -39,10 +39,10 @@ load it from elsewhere. Highlighting is opt-in there, because the grammar
 pack weighs 1.3 MB:
 
 ```ts
-import { init, loadBundledHighlighter, toHtml } from "oxmark";
+import { init, loadBundledHighlighter, toHtml } from "@oxmark/oxmark";
 
 await init();
-const highlighter = await loadBundledHighlighter(); // fetches oxmark/grammars.bin
+const highlighter = await loadBundledHighlighter(); // fetches @oxmark/oxmark/grammars.bin
 toHtml(markdown, { highlighter });
 ```
 
