@@ -48,7 +48,7 @@ impl Highlighter {
         Ok(Highlighter { inner })
     }
 
-    /// A highlighter over a grammar pack (`oxmark/grammars.bin`, Shiki's
+    /// A highlighter over a grammar pack (`@oxmark/oxmark/grammars.bin`, Shiki's
     /// grammars). A grammar is decompressed and compiled the first time a
     /// document uses it. The pack stays in memory for the life of the page
     /// or process, so create this highlighter once.

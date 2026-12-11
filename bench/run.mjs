@@ -11,7 +11,7 @@ const reps = md.length < 1024 ? 1000 : 1;
 
 async function renderer() {
   if (engine.startsWith("oxmark")) {
-    const { toHtml } = await import("oxmark");
+    const { toHtml } = await import("@oxmark/oxmark");
     const options = {
       oxmark: { highlighter: false },
       "oxmark-gfm": { preset: "gfm", highlighter: false },
