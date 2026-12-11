@@ -4,7 +4,7 @@
   "description": "Comark Markdown to HTML in WebAssembly: Oxmark's Rust parser, Shiki-compatible highlighting and Mermaid diagrams as SVG",
   "license": "Apache-2.0",
   "author": "Vincent BATHELIER",
-  "homepage": "https://github.com/oxmark/oxmark-js#readme",
+  "homepage": "https://oxmark.cigalis.fr/js/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/oxmark/oxmark-js.git"
