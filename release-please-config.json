@@ -28,8 +28,7 @@
           "type": "build",
           "section": "Build"
         }
-      ],
-      "release-as": "0.1.0"
+      ]
     }
   }
 }
