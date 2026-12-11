@@ -1,6 +1,6 @@
 {
   "name": "@oxmark/oxmark",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Comark Markdown to HTML in WebAssembly: Oxmark's Rust parser, Shiki-compatible highlighting and Mermaid diagrams as SVG",
   "license": "Apache-2.0",
   "author": "Vincent BATHELIER",
