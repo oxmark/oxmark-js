@@ -68,3 +68,37 @@ test("rejects unknown options and wrong types", () => {
   assert.throws(() => toHtml("x", { idPrefix: "1x" }), TypeError);
   assert.throws(() => toHtml("x", { highlighter: {} }), TypeError);
 });
+
+test("applies Shiki transformers to highlighted code blocks", () => {
+  const md = "```ts {indent:4}\nconst a = 1 // [!code ++]\nif (a) {\n    b() // [!code word:b]\n}\n```\n";
+  const html = toHtml(md, { transformers: ["notation-diff", "notation-highlight-word", "render-indent-guides"] });
+  assert.match(html, /class="shiki shiki-themes github-light github-dark has-diff/);
+  assert.match(html, /<span class="line diff add">/);
+  assert.doesNotMatch(html, /\[!code/);
+  assert.match(html, /<span class="indent"> {4}<\/span>/);
+  assert.match(html, /class="highlighted-word">b<\/span>/);
+  assert.match(
+    toHtml("```ts\nx\n```\n", { transformers: ["@shikijs/transformers:render-line-number"] }),
+    /<span class="line"><span class="line-number">1<\/span>/,
+  );
+  // Without a highlighter there is nothing to transform.
+  assert.doesNotMatch(toHtml(md, { highlighter: false, transformers: ["notation-diff"] }), /diff/);
+  assert.throws(() => toHtml("x", { transformers: ["nope"] }), {
+    name: "TypeError",
+    message: /Unknown transformer "nope": use "notation-diff"/,
+  });
+  assert.throws(() => toHtml("x", { transformers: "notation-diff" }), TypeError);
+});
+
+test("collects the CSS of style-to-class on the highlighter", () => {
+  const highlighter = bundledHighlighter();
+  highlighter.clearStyleToClass();
+  const html = toHtml("```ts\nlet a\n```\n", { transformers: ["style-to-class"] });
+  assert.doesNotMatch(html, /<span style=/);
+  const css = highlighter.styleToClassCss();
+  for (const [, name] of html.matchAll(/class="(__shiki_[0-9a-z]+)"/g)) {
+    assert.match(css, new RegExp(`\\.${name}\\{`));
+  }
+  highlighter.clearStyleToClass();
+  assert.equal(highlighter.styleToClassCss(), "");
+});
