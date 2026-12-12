@@ -93,23 +93,29 @@ A `Highlighter` lives in WebAssembly memory: create it once and reuse it.
 
 ## Performance
 
-On 527 KB of real-world READMEs (those of this package's dependencies),
-oxmark renders **10 times faster than Comark** with the same Comark
-defaults, and 14 times faster with the GFM preset. A short document renders
-7 times faster. Median of the runs, Node.js 22, 4 vCPU cloud container:
+On 454 KB of real-world READMEs (those of this package's dependencies),
+oxmark renders **9 times faster than Comark** with the same Comark defaults,
+and 12 times faster with the GFM preset. A short document renders 7.5 times
+faster, and highlighted code **4 times faster than `@comark/plugin-shiki`**.
+Median of the runs, Node.js 22, 4 vCPU cloud container, 2026-12-12:
 
 | Input | oxmark, Comark defaults | oxmark, GFM preset | Comark 0.10 (`@comark/html`) |
 | --- | ---: | ---: | ---: |
-| READMEs, 527 KB | 18.9 ms | 14.3 ms | 198 ms |
-| Short document (114 bytes) ×1000 | 12.0 ms | 11.3 ms | 84 ms |
+| READMEs, 454 KB | 15.2 ms | 11.4 ms | 136 ms |
+| Short document (114 bytes) ×1000 | 7.9 ms | 8.0 ms | 60 ms |
 
-Highlighting is slower than Shiki's for now: 290 KB of TypeScript in fences
-takes 565 ms against 375 ms for `@comark/plugin-shiki` 0.10 with the same
-grammar and themes. Oniguruma, the regex engine of TextMate grammars, runs
-in WebAssembly here, without the computed gotos it uses natively, while
-Shiki compiles the grammars to JavaScript regular expressions that V8
-optimizes. Natively, oxlight highlights 2.3 to 4.1 times faster than Shiki
-(see its README).
+| Input | oxmark, oxlight 0.1 (package 0.1.0) | oxmark, oxlight 0.2 | Comark 0.10 + `@comark/plugin-shiki` |
+| --- | ---: | ---: | ---: |
+| 290 KB of TypeScript in fences, `github-light` and `github-dark` | 537 ms | 83 ms | 331 ms |
+
+The published 0.1.0 package highlights with oxlight 0.1, which runs
+Oniguruma compiled to WebAssembly, and is 1.6 times slower than Shiki.
+oxlight 0.2.0 replaces Oniguruma with [ferroni](https://crates.io/crates/ferroni),
+tokenizes once for all themes and skips the regexes that cannot match a
+line: built on it (`main` of this repository with `[patch.crates-io]`
+pointing at oxlight `73efe10`, the same code as 0.2.0), highlighting gets
+6.5 times faster, with the same HTML, and 4 times faster than Shiki. The
+next release of this package that moves to oxlight 0.2 brings that gain.
 
 Comark renders Mermaid on the client with Mermaid itself; oxmark renders
 the SVG during the conversion, without a browser.
