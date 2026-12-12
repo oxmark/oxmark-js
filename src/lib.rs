@@ -10,8 +10,6 @@ use oxmark::{Highlight, HtmlOptions, Mermaid};
 use sha2::{Digest, Sha256};
 use wasm_bindgen::prelude::*;
 
-#[cfg(target_arch = "wasm32")]
-mod libc;
 mod options;
 
 use options::{MermaidMode, Settings};

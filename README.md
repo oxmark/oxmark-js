@@ -108,14 +108,13 @@ Median of the runs, Node.js 22, 4 vCPU cloud container, 2026-12-12:
 | --- | ---: | ---: | ---: |
 | 290 KB of TypeScript in fences, `github-light` and `github-dark` | 537 ms | 83 ms | 331 ms |
 
-The published 0.1.0 package highlights with oxlight 0.1, which runs
-Oniguruma compiled to WebAssembly, and is 1.6 times slower than Shiki.
-oxlight 0.2.0 replaces Oniguruma with [ferroni](https://crates.io/crates/ferroni),
-tokenizes once for all themes and skips the regexes that cannot match a
-line: built on it (`main` of this repository with `[patch.crates-io]`
-pointing at oxlight `73efe10`, the same code as 0.2.0), highlighting gets
-6.5 times faster, with the same HTML, and 4 times faster than Shiki. The
-next release of this package that moves to oxlight 0.2 brings that gain.
+The 0.1.0 package highlights with oxlight 0.1, which runs Oniguruma
+compiled to WebAssembly, and is 1.6 times slower than Shiki. This package
+now builds on oxlight 0.2, which replaces Oniguruma with
+[ferroni](https://crates.io/crates/ferroni), tokenizes once for all themes
+and skips the regexes that cannot match a line: highlighting gets 6.5 times
+faster, with the same HTML, and 4 times faster than Shiki. The first call
+in a process also loads and compiles the grammar: about 330 ms on that file.
 
 Comark renders Mermaid on the client with Mermaid itself; oxmark renders
 the SVG during the conversion, without a browser.
@@ -137,9 +136,9 @@ several rounds: a shared machine varies by ±10%.
 
 ## Build from source
 
-You need Rust with the `wasm32-unknown-unknown` target, clang (it compiles
-Oniguruma for wasm32), the `wasm-bindgen` CLI at the version of
-`Cargo.lock`, and Node.js 20 or later.
+You need Rust 1.94 or later with the `wasm32-unknown-unknown` target, the
+`wasm-bindgen` CLI at the version of `Cargo.lock`, and Node.js 20 or later.
+Everything is Rust: no C compiler is needed.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -148,9 +147,6 @@ npm ci
 npm run build   # target/ → wasm/ → dist/
 npm test
 ```
-
-`wasm32-unknown-unknown` has no C library, so the repository carries the
-little that Oniguruma needs: see [`libc/README.md`](libc/README.md).
 
 ## How it fits
 
