@@ -25,8 +25,8 @@ lto = true
 opt-level = 3
 panic = "abort"
 
-# Until they are released: oxmark on oxlight 0.2 (oxmark#37), and oxmaid's
+# Until they are released: oxmark on oxlight 0.2 (oxmark#37, merged), and oxmaid's
 # `js-date` feature for wasm32-unknown-unknown (oxmaid#79). Remove then.
 [patch.crates-io]
-oxmark = { git = "https://github.com/oxmark/oxmark", branch = "d9beuD/oxlight-0.2" }
+oxmark = { git = "https://github.com/oxmark/oxmark", branch = "main" }
 oxmaid = { git = "https://github.com/oxmark/oxmaid", branch = "main" }

@@ -188,7 +188,7 @@ dependencies = [
 [[package]]
 name = "oxmark"
 version = "0.4.0"
-source = "git+https://github.com/oxmark/oxmark?branch=d9beuD%2Foxlight-0.2#2fd028bd30c6df082a69710ecc59e1e5d578125a"
+source = "git+https://github.com/oxmark/oxmark?branch=main#61e436347ca2fc87c997338e3b96f5d98fc4bf81"
 dependencies = [
  "oxlight",
  "oxmaid",
