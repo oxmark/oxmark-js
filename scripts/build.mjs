@@ -16,11 +16,7 @@ function run(command, args, env = {}) {
   execFileSync(command, args, { cwd: root, stdio: "inherit", env: { ...process.env, ...env } });
 }
 
-// Oniguruma (in oxlight) is C: clang compiles it against the minimal libc
-// headers of libc/include, as wasm32-unknown-unknown has no libc.
-run("cargo", ["build", "--locked", "--target", "wasm32-unknown-unknown", ...(debug ? [] : ["--release"])], {
-  CFLAGS_wasm32_unknown_unknown: `-isystem ${root}libc/include`,
-});
+run("cargo", ["build", "--locked", "--target", "wasm32-unknown-unknown", ...(debug ? [] : ["--release"])]);
 run("wasm-bindgen", [
   "--target",
   "web",
