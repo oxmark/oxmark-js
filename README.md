@@ -103,13 +103,13 @@ defaults, and 14 times faster with the GFM preset. A short document renders
 | READMEs, 527 KB | 18.9 ms | 14.3 ms | 198 ms |
 | Short document (114 bytes) ×1000 | 12.0 ms | 11.3 ms | 84 ms |
 
-Highlighting is slower than Shiki's for now: 290 KB of TypeScript in fences
-takes 565 ms against 375 ms for `@comark/plugin-shiki` 0.10 with the same
-grammar and themes. Oniguruma, the regex engine of TextMate grammars, runs
-in WebAssembly here, without the computed gotos it uses natively, while
-Shiki compiles the grammars to JavaScript regular expressions that V8
-optimizes. Natively, oxlight highlights 2.3 to 4.1 times faster than Shiki
-(see its README).
+Highlighting is about 5 times faster than Shiki's: 290 KB of TypeScript in
+fences, with the GitHub light and dark themes, takes 60 to 90 ms against 345
+to 440 ms for `@comark/plugin-shiki` 0.10 with the same grammar and themes.
+oxlight runs TextMate grammars on ferroni, a Rust port of Oniguruma that
+searches all the patterns of a rule at once behind a DFA prefilter. The first
+call in a process also loads and compiles the grammar: about 330 ms on that
+file.
 
 Comark renders Mermaid on the client with Mermaid itself; oxmark renders
 the SVG during the conversion, without a browser.
@@ -131,9 +131,9 @@ several rounds: a shared machine varies by ±10%.
 
 ## Build from source
 
-You need Rust with the `wasm32-unknown-unknown` target, clang (it compiles
-Oniguruma for wasm32), the `wasm-bindgen` CLI at the version of
-`Cargo.lock`, and Node.js 20 or later.
+You need Rust 1.94 or later with the `wasm32-unknown-unknown` target, the
+`wasm-bindgen` CLI at the version of `Cargo.lock`, and Node.js 20 or later.
+Everything is Rust: no C compiler is needed.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -142,9 +142,6 @@ npm ci
 npm run build   # target/ → wasm/ → dist/
 npm test
 ```
-
-`wasm32-unknown-unknown` has no C library, so the repository carries the
-little that Oniguruma needs: see [`libc/README.md`](libc/README.md).
 
 ## How it fits
 
