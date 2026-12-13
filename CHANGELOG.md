@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/oxmark/oxmark-js/compare/v0.1.0...v0.2.0) (2026-12-13)
+
+
+### ⚠ BREAKING CHANGES
+
+* building from source needs Rust 1.94.
+
+### Features
+
+* apply Shiki transformers to highlighted code blocks ([#13](https://github.com/oxmark/oxmark-js/issues/13)) ([56888f0](https://github.com/oxmark/oxmark-js/commit/56888f027bd82aa59360176cfb966a806bead0a5))
+* highlight with oxlight 0.2 and drop the minimal libc ([#10](https://github.com/oxmark/oxmark-js/issues/10)) ([ef8b0dc](https://github.com/oxmark/oxmark-js/commit/ef8b0dce8c952849bfedc6eaff514c9927260b43))
+
 ## 0.1.0 (2026-12-11)
 
 
