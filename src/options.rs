@@ -1,6 +1,7 @@
 //! The options object of `render()` and `toHtml()`.
 
 use js_sys::{JsString, Object, Reflect};
+use oxmark::oxlight::Transformer;
 use oxmark::{HtmlStyle, Options, RawHtml};
 use wasm_bindgen::{JsCast, JsValue};
 
@@ -23,6 +24,8 @@ pub(crate) struct Settings {
     pub(crate) unwrap: bool,
     pub(crate) mermaid: MermaidMode,
     pub(crate) id_prefix: Option<String>,
+    /// The Shiki transformers of highlighted code blocks.
+    pub(crate) transformers: Vec<Transformer>,
 }
 
 const SYNTAX_KEYS: [&str; 12] = [
@@ -89,6 +92,31 @@ fn choice<T: Copy>(key: &str, value: &JsValue, choices: &[(&str, T)]) -> Result<
         })
 }
 
+/// The names of `@shikijs/transformers` (`notation-diff`...), with or
+/// without the `@shikijs/transformers:` prefix.
+fn transformers(value: &JsValue) -> Result<Vec<Transformer>, JsValue> {
+    let expected = || type_error("Option \"transformers\" must be an array of transformer names");
+    if !js_sys::Array::is_array(value) {
+        return Err(expected());
+    }
+    let mut out = Vec::new();
+    for item in js_sys::Array::from(value).iter() {
+        let name = item.as_string().ok_or_else(expected)?;
+        let transformer = name.parse::<Transformer>().map_err(|_| {
+            let names: Vec<_> = Transformer::ALL
+                .iter()
+                .map(|t| format!("{:?}", t.name()))
+                .collect();
+            type_error(format!(
+                "Unknown transformer {name:?}: use {}",
+                names.join(", ")
+            ))
+        })?;
+        out.push(transformer);
+    }
+    Ok(out)
+}
+
 impl Settings {
     /// Comark syntax, safe HTML, Mermaid as inline SVG.
     pub(crate) fn new() -> Self {
@@ -102,6 +130,7 @@ impl Settings {
             unwrap: true,
             mermaid: MermaidMode::Svg,
             id_prefix: None,
+            transformers: Vec::new(),
         }
     }
 
@@ -192,10 +221,12 @@ impl Settings {
                     }
                     s.id_prefix = Some(prefix);
                 }
+                "transformers" => s.transformers = transformers(&value)?,
                 other => {
                     return Err(type_error(format!(
                         "Unknown option {other:?}; the options are preset, {}, style, rawHtml, \
-                         sanitize, dangerousUrls, tagfilter, unwrap, mermaid and idPrefix",
+                         sanitize, dangerousUrls, tagfilter, unwrap, mermaid, idPrefix and \
+                         transformers",
                         SYNTAX_KEYS.join(", ")
                     )))
                 }

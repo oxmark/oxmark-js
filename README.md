@@ -64,6 +64,7 @@ The same code runs in Node.js, where `init()` does nothing and
 | `mermaid` | `"svg"` (inline SVG), `"component"` (Comark's `<mermaid>` element) or `"off"` (code block) | `"svg"` |
 | `idPrefix` | Prefix of the Mermaid SVG ids, 1 to 64 ASCII letters, digits, `-` or `_`, starting with a letter | derived from the Markdown |
 | `highlighter` | a `Highlighter`, or `false` for none | the bundled grammars in Node.js, none in browsers |
+| `transformers` | names of `@shikijs/transformers`, see [Transformers](#transformers) | `[]` |
 
 Unknown options and wrong types throw a `TypeError`, so that a typo does not
 fall back to a default silently. Only turn off `sanitize`, or turn on
@@ -90,6 +91,41 @@ blocks.
   few languages.
 
 A `Highlighter` lives in WebAssembly memory: create it once and reuse it.
+
+### Transformers
+
+`transformers` applies the transformers of `@shikijs/transformers` to
+highlighted code blocks, in order, like Comark's `transformers` option. Pass
+their names (with or without the `@shikijs/transformers:` prefix):
+
+```js
+toHtml(markdown, { transformers: ["notation-diff", "notation-focus", "render-line-number"] });
+```
+
+| Name | Effect |
+| --- | --- |
+| `notation-diff` | `// [!code ++]`, `// [!code --]` |
+| `notation-highlight` | `// [!code highlight]`, `// [!code hl:3]` |
+| `notation-highlight-word` | `// [!code word:Hello]` |
+| `notation-focus` | `// [!code focus]` |
+| `notation-error-level` | `// [!code error]`, `warning`, `info` |
+| `render-whitespace` | spaces and tabs as `.space` / `.tab` spans |
+| `render-indent-guides` | indentation as `.indent` spans (`{indent:4}` in the info string) |
+| `render-line-number` | `<span class="line-number">1</span>` in each line |
+| `meta-highlight` | `{1,3-5}` in the info string |
+| `meta-word-highlight` | `/Hello/` in the info string |
+| `remove-comments` | removes comments |
+| `remove-line-break` | removes the line breaks, for `.line { display: block }` |
+| `remove-notation-escape` | `[\!code ...]` shows as `[!code ...]` |
+| `style-to-class` | `__shiki_` classes instead of styles, CSS from `highlighter.styleToClassCss()` |
+
+They run with their default options and the HTML matches Comark with
+`@comark/plugin-shiki`, except that `remove-comments` works (Comark leaves
+the block unhighlighted because it does not ask Shiki for scopes). Style the
+classes as the [Shiki documentation](https://shiki.style/packages/transformers)
+shows. `style-to-class` keeps its classes in the highlighter:
+`styleToClassCss()` returns the CSS of all the classes made so far, and
+`clearStyleToClass()` forgets them. Custom transformers are not supported.
 
 ## Performance
 

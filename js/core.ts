@@ -6,7 +6,7 @@ import {
 import type { RenderOptions, Rendered } from "./types.js";
 
 export { Highlighter };
-export type { Heading, RenderOptions, Rendered } from "./types.js";
+export type { Heading, RenderOptions, Rendered, TransformerName } from "./types.js";
 
 /** The highlighter used when the options name none. */
 let fallback: () => Highlighter | undefined = () => undefined;

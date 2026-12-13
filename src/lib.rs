@@ -70,6 +70,20 @@ impl Highlighter {
     pub fn languages(&self) -> Vec<String> {
         self.inner.loaded_languages()
     }
+
+    /// The CSS of the classes that the `style-to-class` transformer has made
+    /// with this highlighter so far, like Shiki's `getCSS()`.
+    #[wasm_bindgen(js_name = styleToClassCss)]
+    pub fn style_to_class_css(&self) -> String {
+        self.inner.style_to_class_css()
+    }
+
+    /// Forgets the classes of the `style-to-class` transformer, like Shiki's
+    /// `clearRegistry()`.
+    #[wasm_bindgen(js_name = clearStyleToClass)]
+    pub fn clear_style_to_class(&self) {
+        self.inner.clear_style_to_class();
+    }
 }
 
 /// A heading for a table of contents: level, id and text.
@@ -106,8 +120,11 @@ fn render_with(
         dangerous_urls: settings.dangerous_urls,
         tagfilter: settings.tagfilter,
         unwrap: settings.unwrap,
-        highlight: highlighter
-            .map(|h| Highlight::new(&h.inner).themes("github-light", "github-dark")),
+        highlight: highlighter.map(|h| {
+            Highlight::new(&h.inner)
+                .themes("github-light", "github-dark")
+                .transformers(&settings.transformers)
+        }),
         mermaid: match settings.mermaid {
             MermaidMode::Svg => Mermaid::Svg(&svg),
             MermaidMode::Component => Mermaid::COMPONENT,

@@ -1,5 +1,22 @@
 import type { Highlighter } from "../wasm/oxmark_js.js";
 
+/** The transformers of `@shikijs/transformers` that the highlighter applies. */
+export type TransformerName =
+  | "notation-diff"
+  | "notation-highlight"
+  | "notation-highlight-word"
+  | "notation-focus"
+  | "notation-error-level"
+  | "render-whitespace"
+  | "render-indent-guides"
+  | "render-line-number"
+  | "meta-highlight"
+  | "meta-word-highlight"
+  | "remove-comments"
+  | "remove-line-break"
+  | "remove-notation-escape"
+  | "style-to-class";
+
 /** Options of {@link render} and {@link toHtml}. Every option is optional. */
 export interface RenderOptions {
   /** The syntax extensions to start from. Defaults to `"comark"`. */
@@ -38,6 +55,13 @@ export interface RenderOptions {
    * defaults to {@link bundledHighlighter}; in browsers, to none.
    */
   highlighter?: Highlighter | false;
+  /**
+   * The transformers of `@shikijs/transformers` applied to highlighted code
+   * blocks, in order, like Comark's `transformers` option: `"notation-diff"`
+   * for `// [!code ++]`, `"render-line-number"`... Names may carry the
+   * `@shikijs/transformers:` prefix. Ignored without a highlighter.
+   */
+  transformers?: (TransformerName | `@shikijs/transformers:${TransformerName}`)[];
 }
 
 /** A top-level heading, for a table of contents. */
