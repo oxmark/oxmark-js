@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/oxmark/oxmark-js/compare/v0.2.0...v0.3.0) (2026-12-14)
+
+
+### Features
+
+* update to oxmark 0.6 with oxmaid 0.6 ([#14](https://github.com/oxmark/oxmark-js/issues/14)) ([caf0d55](https://github.com/oxmark/oxmark-js/commit/caf0d5587b2d8a54d3068b695210ed234e3c99be))
+
 ## [0.2.0](https://github.com/oxmark/oxmark-js/compare/v0.1.0...v0.2.0) (2026-12-13)
 
 
