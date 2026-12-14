@@ -13,9 +13,9 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 js-sys = "0.3.83"
-oxmark = { version = "0.5", features = ["highlight", "mermaid"] }
-oxlight = { version = "0.3", features = ["bundled-grammars"] }
-oxmaid = { version = "0.5", features = ["js-date"] }
+oxmark = { version = "0.6", features = ["highlight", "mermaid"] }
+oxlight = { version = "0.3.1", features = ["bundled-grammars"] }
+oxmaid = { version = "0.6", features = ["js-date"] }
 sha2 = "0.11"
 wasm-bindgen = "0.2.106"
 
