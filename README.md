@@ -173,7 +173,7 @@ several rounds: a shared machine varies by ±10%.
 ## Build from source
 
 You need Rust 1.94 or later with the `wasm32-unknown-unknown` target, the
-`wasm-bindgen` CLI at the version of `Cargo.lock`, and Node.js 20 or later.
+`wasm-bindgen` CLI at the version of `Cargo.lock`, and Node.js 22 or later.
 Everything is Rust: no C compiler is needed.
 
 ```sh
