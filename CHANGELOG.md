@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.4.0](https://github.com/oxmark/oxmark-js/compare/v0.3.0...v0.4.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* require Node.js 22 or later ([#18](https://github.com/oxmark/oxmark-js/issues/18))
+
+### Bug Fixes
+
+* share the bundled highlighter in browsers and test the security options ([#17](https://github.com/oxmark/oxmark-js/issues/17)) ([cd0938f](https://github.com/oxmark/oxmark-js/commit/cd0938ff0df6006662f78f0912ae2f7ec977c21a))
+
+
+### Build
+
+* require Node.js 22 or later ([#18](https://github.com/oxmark/oxmark-js/issues/18)) ([00cb426](https://github.com/oxmark/oxmark-js/commit/00cb426a2fc4c53f7392d25a7af9030e988fa518))
+
 ## [0.3.0](https://github.com/oxmark/oxmark-js/compare/v0.2.0...v0.3.0) (2026-12-14)
 
 
