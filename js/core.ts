@@ -17,7 +17,7 @@ export function setDefaultHighlighter(get: () => Highlighter | undefined): void 
 }
 
 function split(options: RenderOptions | undefined): [Highlighter | undefined, object | undefined] {
-  if (options === undefined) return [fallback(), undefined];
+  if (options == null) return [fallback(), undefined];
   const { highlighter, ...rest } = options;
   if (highlighter === false) return [undefined, rest];
   if (highlighter !== undefined && !(highlighter instanceof Highlighter)) {

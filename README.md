@@ -48,8 +48,9 @@ const highlighter = await loadBundledHighlighter(); // fetches @oxmark/oxmark/gr
 toHtml(markdown, { highlighter });
 ```
 
-The same code runs in Node.js, where `init()` does nothing and
-`loadBundledHighlighter()` returns the shared highlighter.
+`loadBundledHighlighter()` fetches the pack once: later calls return the
+same highlighter. The same code runs in Node.js, where `init()` does nothing
+and `loadBundledHighlighter()` returns the shared highlighter.
 
 ### Options
 
