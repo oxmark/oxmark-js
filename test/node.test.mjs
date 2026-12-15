@@ -102,3 +102,23 @@ test("collects the CSS of style-to-class on the highlighter", () => {
   highlighter.clearStyleToClass();
   assert.equal(highlighter.styleToClassCss(), "");
 });
+
+test("maps each security option to its setting", () => {
+  const md = "<img src=x onerror=alert(1)>\n\n<script>alert(1)</script>\n";
+  for (const [options, expected] of [
+    [{}, '<img src="x">\n\n'],
+    [{ rawHtml: "allow" }, '<img src="x">\n\n'],
+    [{ html: false }, "&lt;img src=x onerror=alert(1)&gt;\n&lt;script&gt;alert(1)&lt;/script&gt;\n"],
+    [{ html: false, rawHtml: "omit" }, "<!-- raw HTML omitted -->\n<!-- raw HTML omitted -->\n"],
+    [{ html: false, rawHtml: "allow", sanitize: false }, "<img src=x onerror=alert(1)>\n&lt;script>alert(1)&lt;/script>\n"],
+    [{ html: false, rawHtml: "allow", sanitize: false, tagfilter: false }, "<img src=x onerror=alert(1)>\n<script>alert(1)</script>\n"],
+    [{ sanitize: false }, '<img src="x" onerror="alert(1)">\n<script>alert(1)</script>\n'],
+  ]) {
+    assert.equal(toHtml(md, { ...options, highlighter: false }), expected, JSON.stringify(options));
+  }
+});
+
+test("treats null options as no options", () => {
+  assert.equal(toHtml("# A", null), '<h1 id="a">A</h1>\n');
+  assert.equal(render("# A", null).html, '<h1 id="a">A</h1>\n');
+});

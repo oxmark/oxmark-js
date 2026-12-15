@@ -28,37 +28,28 @@ pub(crate) struct Settings {
     pub(crate) transformers: Vec<Transformer>,
 }
 
-const SYNTAX_KEYS: [&str; 12] = [
-    "tables",
-    "strikethrough",
-    "tasklists",
-    "autolinks",
-    "headingIds",
-    "nestedHeadingIds",
-    "footnotes",
-    "components",
-    "attributes",
-    "frontmatter",
-    "alerts",
-    "html",
+/// The field of a syntax flag in the parse options.
+type Field = fn(&mut Options) -> &mut bool;
+
+/// The syntax options: their JavaScript names and the flags they set.
+const SYNTAX: [(&str, Field); 12] = [
+    ("tables", |o| &mut o.tables),
+    ("strikethrough", |o| &mut o.strikethrough),
+    ("tasklists", |o| &mut o.tasklists),
+    ("autolinks", |o| &mut o.autolinks),
+    ("headingIds", |o| &mut o.heading_ids),
+    ("nestedHeadingIds", |o| &mut o.nested_heading_ids),
+    ("footnotes", |o| &mut o.footnotes),
+    ("components", |o| &mut o.components),
+    ("attributes", |o| &mut o.attributes),
+    ("frontmatter", |o| &mut o.frontmatter),
+    ("alerts", |o| &mut o.alerts),
+    ("html", |o| &mut o.html),
 ];
 
 fn flag<'o>(parse: &'o mut Options, key: &str) -> Option<&'o mut bool> {
-    Some(match key {
-        "tables" => &mut parse.tables,
-        "strikethrough" => &mut parse.strikethrough,
-        "tasklists" => &mut parse.tasklists,
-        "autolinks" => &mut parse.autolinks,
-        "headingIds" => &mut parse.heading_ids,
-        "nestedHeadingIds" => &mut parse.nested_heading_ids,
-        "footnotes" => &mut parse.footnotes,
-        "components" => &mut parse.components,
-        "attributes" => &mut parse.attributes,
-        "frontmatter" => &mut parse.frontmatter,
-        "alerts" => &mut parse.alerts,
-        "html" => &mut parse.html,
-        _ => return None,
-    })
+    let (_, field) = SYNTAX.iter().find(|(name, _)| *name == key)?;
+    Some(field(parse))
 }
 
 pub(crate) fn type_error(message: impl AsRef<str>) -> JsValue {
@@ -227,7 +218,7 @@ impl Settings {
                         "Unknown option {other:?}; the options are preset, {}, style, rawHtml, \
                          sanitize, dangerousUrls, tagfilter, unwrap, mermaid, idPrefix and \
                          transformers",
-                        SYNTAX_KEYS.join(", ")
+                        SYNTAX.map(|(name, _)| name).join(", ")
                     )))
                 }
             }
