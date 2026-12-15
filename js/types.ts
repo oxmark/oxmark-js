@@ -74,7 +74,11 @@ export interface Heading {
 /** What {@link render} returns. */
 export interface Rendered {
   html: string;
-  /** The YAML frontmatter, or `null` when the document has none. */
+  /**
+   * The YAML frontmatter, or `null` when the document has none. Like in
+   * Comark, a frontmatter that is not a mapping gives its value as is: a
+   * list, a string, a number or a boolean, and `null` for an explicit `null`.
+   */
   frontmatter: Record<string, unknown> | null;
   headings: Heading[];
 }

@@ -23,6 +23,9 @@ test("returns the frontmatter and the headings", () => {
     { level: 2, id: "b", text: "B" },
   ]);
   assert.equal(render("# A").frontmatter, null);
+  // Like Comark, a frontmatter that is not a mapping is given as is.
+  assert.equal(render("---\n42\n---\n").frontmatter, 42);
+  assert.deepEqual(render("---\n- a\n---\n").frontmatter, ["a"]);
 });
 
 test("sanitizes by default", () => {
