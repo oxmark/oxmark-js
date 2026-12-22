@@ -166,9 +166,9 @@ dependencies = [
 
 [[package]]
 name = "oxlight"
-version = "0.3.1"
+version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9158a0ffef2dc7cfaeb39790ca6f672a08791cd236a02adc4741fbd7bd0dec40"
+checksum = "0a55b44cb359cd3ada4ae90f9da528d964cad5612edf55d63335df1f6ab29eee"
 dependencies = [
  "ferroni",
  "miniz_oxide",
@@ -179,18 +179,18 @@ dependencies = [
 
 [[package]]
 name = "oxmaid"
-version = "0.6.0"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0470b1307007fbf0d6ae79fa3318abbc36df23cb6c6e50c225750a3d207c8719"
+checksum = "bfbd1e4f53ecb06993fd5e657244b78b7d63da7e866111a3e92291ff7eb69fa8"
 dependencies = [
  "js-sys",
 ]
 
 [[package]]
 name = "oxmark"
-version = "0.6.0"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a544b95820ab2256edb9934fe1c7de6894b045462ff0c6bc3f79cd4c87ec043f"
+checksum = "9cc98e755f8275f11859f20dba7c2e72fa366cdb59ccdb9918692b9227444d97"
 dependencies = [
  "oxlight",
  "oxmaid",
