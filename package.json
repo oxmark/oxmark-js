@@ -66,6 +66,7 @@
     "@shikijs/transformers": "^4.6.1",
     "@types/node": "^22.10.0",
     "comark": "0.10.0",
+    "esbuild": "^0.28.2",
     "typescript": "^5.9.0"
   }
 }
