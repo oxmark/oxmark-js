@@ -52,6 +52,10 @@ toHtml(markdown, { highlighter });
 same highlighter. The same code runs in Node.js, where `init()` does nothing
 and `loadBundledHighlighter()` returns the shared highlighter.
 
+When you bundle a Node.js server, keep `@oxmark/oxmark` external (esbuild:
+`--external:@oxmark/oxmark`): at run time it reads its `.wasm` file and its
+grammars from the package's directory, and esbuild and Rollup do not copy them.
+
 ### Options
 
 | Option | Values | Default |
@@ -130,28 +134,22 @@ shows. `style-to-class` keeps its classes in the highlighter:
 
 ## Performance
 
-On 454 KB of real-world READMEs (those of this package's dependencies),
-oxmark renders **9 times faster than Comark** with the same Comark defaults,
-and 12 times faster with the GFM preset. A short document renders 7.5 times
-faster, and highlighted code **4 times faster than `@comark/plugin-shiki`**.
-Median of the runs, Node.js 22, 4 vCPU cloud container, 2026-12-12:
+On 455 KB of real-world READMEs (those of this package's dependencies),
+oxmark renders **8 times faster than Comark** with the same Comark defaults,
+and more than 9 times faster with the GFM preset. A short document renders 9
+times faster, and highlighted code **almost 5 times faster than
+`@comark/plugin-shiki`**. Median of 9 alternated rounds, package 0.4.0,
+Node.js 22, 4 vCPU cloud container, 2026-12-25:
 
-| Input | oxmark, Comark defaults | oxmark, GFM preset | Comark 0.10 (`@comark/html`) |
+| Input | oxmark, Comark defaults | oxmark, GFM preset | Comark 0.10 |
 | --- | ---: | ---: | ---: |
-| READMEs, 454 KB | 15.2 ms | 11.4 ms | 136 ms |
-| Short document (114 bytes) ×1000 | 7.9 ms | 8.0 ms | 60 ms |
+| READMEs, 455 KB | 20.8 ms | 17.7 ms | 170 ms |
+| Short document (114 bytes) ×1000 | 11.1 ms | 10.7 ms | 104 ms |
+| 290 KB of TypeScript in fences, `github-light` and `github-dark` | 90 ms | | 440 ms |
 
-| Input | oxmark, oxlight 0.1 (package 0.1.0) | oxmark, oxlight 0.2 | Comark 0.10 + `@comark/plugin-shiki` |
-| --- | ---: | ---: | ---: |
-| 290 KB of TypeScript in fences, `github-light` and `github-dark` | 537 ms | 83 ms | 331 ms |
-
-The 0.1.0 package highlights with oxlight 0.1, which runs Oniguruma
-compiled to WebAssembly, and is 1.6 times slower than Shiki. This package
-now builds on oxlight 0.2, which replaces Oniguruma with
-[ferroni](https://crates.io/crates/ferroni), tokenizes once for all themes
-and skips the regexes that cannot match a line: highlighting gets 6.5 times
-faster, with the same HTML, and 4 times faster than Shiki. The first call
-in a process also loads and compiles the grammar: about 330 ms on that file.
+Comark is `@comark/html`, with `@comark/plugin-shiki` for the TypeScript. The
+first call in a process also loads and compiles the grammar: about 440 ms on
+the TypeScript file.
 
 Comark renders Mermaid on the client with Mermaid itself; oxmark renders
 the SVG during the conversion, without a browser.
@@ -169,7 +167,7 @@ node bench/run.mjs comark-shiki bench/fixtures/code.md 5
 
 The engines are `oxmark`, `oxmark-gfm`, `oxmark-hl` (TypeScript
 highlighted), `comark` and `comark-shiki`. Alternate the engines over
-several rounds: a shared machine varies by ±10%.
+several rounds: a shared machine can vary by 30% or more.
 
 ## Build from source
 

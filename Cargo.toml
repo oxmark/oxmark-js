@@ -9,7 +9,7 @@ repository = "https://github.com/oxmark/oxmark-js"
 publish = false
 
 [lib]
-crate-type = ["cdylib", "rlib"]
+crate-type = ["cdylib"]
 
 [dependencies]
 js-sys = "0.3.83"

@@ -125,3 +125,10 @@ test("treats null options as no options", () => {
   assert.equal(toHtml("# A", null), '<h1 id="a">A</h1>\n');
   assert.equal(render("# A", null).html, '<h1 id="a">A</h1>\n');
 });
+
+test("rejects Markdown that is not a string", () => {
+  for (const markdown of [undefined, null, 5, {}, Buffer.from("# A")]) {
+    assert.throws(() => toHtml(markdown), { name: "TypeError", message: "The Markdown must be a string" });
+    assert.throws(() => render(markdown), { name: "TypeError", message: "The Markdown must be a string" });
+  }
+});
