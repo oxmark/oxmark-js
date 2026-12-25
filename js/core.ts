@@ -28,14 +28,21 @@ function split(options: RenderOptions | undefined): [Highlighter | undefined, ob
   return [highlighter ?? fallback(), rest];
 }
 
+/** The generated glue takes anything, and fails on a non-string with a memory error. */
+function checkMarkdown(markdown: unknown): void {
+  if (typeof markdown !== "string") throw new TypeError("The Markdown must be a string");
+}
+
 /** Renders Markdown to HTML. */
 export function toHtml(markdown: string, options?: RenderOptions): string {
+  checkMarkdown(markdown);
   const [highlighter, rest] = split(options);
   return highlighter ? highlighter.toHtml(markdown, rest) : toHtmlPlain(markdown, rest);
 }
 
 /** Renders Markdown, and returns the HTML with the frontmatter and the headings. */
 export function render(markdown: string, options?: RenderOptions): Rendered {
+  checkMarkdown(markdown);
   const [highlighter, rest] = split(options);
   const out = (highlighter ? highlighter.render(markdown, rest) : renderPlain(markdown, rest)) as {
     html: string;
