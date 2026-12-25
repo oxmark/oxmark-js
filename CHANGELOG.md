@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/oxmark/oxmark-js/compare/v0.4.0...v0.4.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* keep the WebAssembly module loading in bundled servers and fix the audit findings ([#23](https://github.com/oxmark/oxmark-js/issues/23)) ([f9cb114](https://github.com/oxmark/oxmark-js/commit/f9cb114144d1b9020064978e098126e39cb2c6e3))
+
 ## [0.4.0](https://github.com/oxmark/oxmark-js/compare/v0.3.0...v0.4.0) (2026-12-22)
 
 
