@@ -1,3 +1,5 @@
+// The types that wasm-bindgen generates use Symbol.dispose.
+/// <reference lib="esnext.disposable" preserve="true" />
 import {
   Highlighter,
   render as renderPlain,
