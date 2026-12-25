@@ -21,7 +21,9 @@
     "mermaid"
   ],
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/node.js"
+  ],
   "exports": {
     ".": {
       "node": {
