@@ -12,7 +12,7 @@ highlighting) and [oxmaid](https://github.com/oxmark/oxmaid) (Mermaid
 diagrams as SVG) into one module, with typed entry points for Node.js and
 browsers.
 
-**Documentation:** [oxmark.cigalis.fr/js](https://oxmark.cigalis.fr/js/)
+**Documentation:** [oxmark.org/js](https://oxmark.org/js/)
 
 ```sh
 npm install @oxmark/oxmark
