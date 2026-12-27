@@ -132,3 +132,12 @@ test("rejects Markdown that is not a string", () => {
     assert.throws(() => render(markdown), { name: "TypeError", message: "The Markdown must be a string" });
   }
 });
+
+test("bounds the time of highlighting hostile code", () => {
+  // Without a limit, this C++ line takes 20 seconds and more.
+  const start = performance.now();
+  assert.match(toHtml(`\`\`\`cpp\n${"enum ".repeat(2000)}\n\`\`\`\n`), /class="shiki/);
+  assert.ok(performance.now() - start < 10_000);
+  // And this Bash line overflows the stack.
+  assert.match(toHtml(`\`\`\`bash\n${"<".repeat(20_000)}\n\`\`\`\n`), /class="shiki/);
+});
