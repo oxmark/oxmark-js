@@ -57,9 +57,9 @@ test("highlights with a highlighter of one's own", () => {
 test("renders Mermaid as inline SVG with stable ids", () => {
   const md = "```mermaid\ngraph TD\nA-->B\n```\n";
   const html = toHtml(md);
-  assert.match(html, /<svg id="oxmark-[0-9a-f]{12}-0"/);
+  assert.match(html, /<svg [^>]*id="oxmark-[0-9a-f]{12}-0"/);
   assert.equal(toHtml(md), html);
-  assert.match(toHtml(md, { idPrefix: "post-1" }), /<svg id="post-1-0"/);
+  assert.match(toHtml(md, { idPrefix: "post-1" }), /<svg [^>]*id="post-1-0"/);
   assert.match(toHtml(md, { mermaid: "component" }), /<mermaid/);
   assert.match(toHtml("```mermaid\ngantt\ndateFormat YYYY-MM-DD\nsection S\nTask :a, 2026-01-01, 3d\n```\n"), /<svg/);
 });

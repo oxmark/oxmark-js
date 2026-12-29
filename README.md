@@ -75,6 +75,10 @@ Unknown options and wrong types throw a `TypeError`, so that a typo does not
 fall back to a default silently. Only turn off `sanitize`, or turn on
 `dangerousUrls` or `rawHtml: "allow"`, for trusted Markdown.
 
+Diagrams are drawn like Mermaid 13, whose default theme has the Neo look. Set
+another theme in the diagram, for example `theme: classic` under `config:` in
+its front matter for the default theme of Mermaid 12.
+
 Mermaid SVG ids are derived from the Markdown, so the same document always
 renders the same HTML. Pass `idPrefix` when the same document appears twice
 on a page.
