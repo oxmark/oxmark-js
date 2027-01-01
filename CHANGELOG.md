@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.1](https://github.com/oxmark/oxmark-js/compare/v0.4.0...v0.4.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** require oxlight 0.3.4 ([#26](https://github.com/oxmark/oxmark-js/issues/26)) ([bcf8710](https://github.com/oxmark/oxmark-js/commit/bcf8710a58af6a6f76e77298b73addd6d1134c38))
+* **deps:** require oxmaid 0.7.1 ([#25](https://github.com/oxmark/oxmark-js/issues/25)) ([52bca2c](https://github.com/oxmark/oxmark-js/commit/52bca2c8f93b5beaabeb510eda6576c61b05ebe8))
+* **deps:** require oxmark 0.8.1 ([#28](https://github.com/oxmark/oxmark-js/issues/28)) ([95b2a20](https://github.com/oxmark/oxmark-js/commit/95b2a202b080a47e89ebf6a2dd42698f99611dcb))
+* keep the WebAssembly module loading in bundled servers and fix the audit findings ([#23](https://github.com/oxmark/oxmark-js/issues/23)) ([f9cb114](https://github.com/oxmark/oxmark-js/commit/f9cb114144d1b9020064978e098126e39cb2c6e3))
+
 ## [0.4.0](https://github.com/oxmark/oxmark-js/compare/v0.3.0...v0.4.0) (2026-12-22)
 
 
