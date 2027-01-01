@@ -182,6 +182,12 @@ name = "oxmaid"
 version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dcf318e0a5494a72727269ef0837f7c94676f1ab61debcb58d0fbbc1211aa9b5"
+
+[[package]]
+name = "oxmaid"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "66f985fe1cb3be9a52c612795dca7a94b8eea6e08d7b35403336696b99dcec74"
 dependencies = [
  "js-sys",
 ]
@@ -193,7 +199,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "edfaea08ae726fbd4ac794e924166cf852b2f14c95c66d3184f397ba7539868f"
 dependencies = [
  "oxlight",
- "oxmaid",
+ "oxmaid 0.7.1",
 ]
 
 [[package]]
@@ -202,7 +208,7 @@ version = "0.0.0"
 dependencies = [
  "js-sys",
  "oxlight",
- "oxmaid",
+ "oxmaid 0.8.0",
  "oxmark",
  "sha2",
  "wasm-bindgen",
