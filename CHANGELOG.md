@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/oxmark/oxmark-js/compare/v0.4.1...v0.5.0) (2027-01-02)
+
+
+### Features
+
+* **mermaid:** draw diagrams like Mermaid 13 ([#29](https://github.com/oxmark/oxmark-js/issues/29)) ([1a8b329](https://github.com/oxmark/oxmark-js/commit/1a8b329f3afa808eb9baa756bfc24a56f8eae124))
+
 ## [0.4.1](https://github.com/oxmark/oxmark-js/compare/v0.4.0...v0.4.1) (2026-12-27)
 
 
